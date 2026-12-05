@@ -137,14 +137,13 @@
 
     /* NAKAKATAWANG DANCE MOVE: shimmy + squish bounce + chaotic head tilt */
     .dancing-santa {
-      font-size: 88px;
-      line-height: 1;
-      display: inline-block;
-      transform-origin: 50% 85%;
-      animation: santaFunnyDance 0.72s infinite;
-      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
-    }
-
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  display: inline-block;
+  border-radius: 16px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+}
     @keyframes santaFunnyDance {
       0% {
         transform: translate(0px, 0px) rotate(0deg) scale(1, 1);
@@ -470,7 +469,7 @@
     <p class="gate-sub">Tap Santa to unlock your invite.</p>
 
     <button class="santa-trigger" onclick="unlockInvite()" aria-label="Tap Santa to open invitation">
-      <span class="dancing-santa">🎅</span>
+      <img src="santa.gif" alt="Dancing Santa" class="dancing-santa" />
       <span class="tap-pill">Tap Santa to Enter 🎄</span>
     </button>
 
