@@ -8,13 +8,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1715;
-      --card: #f7f4eb;
-      --ink: #161616;
-      --accent: #c83228;
-      --espresso: #2c1d16;
-      --pine: #1b4332;
-      --gold: #e9c46a;
+      --bg: #14181f;
+      --surface: #1d232d;
+      --card: #252d3a;
+      --border: #344052;
+      --ink: #f1f5f9;
+      --muted: #9aa7b8;
+      --accent: #f0a84b;
+      --accent-hover: #df9636;
+      --emerald: #34c78b;
     }
 
     * {
@@ -24,7 +26,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #233831 0%, var(--bg) 75%);
+      background: radial-gradient(circle at top, #1f2733 0%, var(--bg) 75%);
       color: var(--ink);
       font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
@@ -40,7 +42,7 @@
     .snowflake {
       position: fixed;
       top: -10px;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(241, 245, 249, 0.45);
       user-select: none;
       pointer-events: none;
       animation: fall linear infinite;
@@ -59,14 +61,13 @@
       z-index: 2;
       width: 100%;
       max-width: 390px;
-      background: rgba(247, 244, 235, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 24px;
       padding: 28px 24px 32px;
       text-align: center;
-      color: #fff;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .santa-gate.hidden {
@@ -87,32 +88,34 @@
       font-size: 10.5px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      background: rgba(233, 196, 106, 0.18);
-      color: var(--gold);
-      border: 1px solid rgba(233, 196, 106, 0.4);
+      background: rgba(240, 168, 75, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(240, 168, 75, 0.35);
       padding: 5px 10px;
       border-radius: 999px;
     }
 
     .sound-toggle {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
       font-family: 'Space Mono', monospace;
       font-size: 11px;
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .sound-toggle:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: #2d3748;
+      border-color: var(--accent);
     }
 
     .music-status {
       font-family: 'Space Mono', monospace;
       font-size: 11px;
-      color: var(--gold);
+      color: var(--emerald);
       margin-bottom: 10px;
       min-height: 16px;
     }
@@ -132,55 +135,28 @@
     }
 
     .santa-trigger:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.04);
     }
 
-    /* NAKAKATAWANG DANCE MOVE: shimmy + squish bounce + chaotic head tilt */
     .dancing-santa {
-  width: 115px;
-  height: 115px;
-  object-fit: contain;
-  display: inline-block;
-  border-radius: 16px;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
-}
-    @keyframes santaFunnyDance {
-      0% {
-        transform: translate(0px, 0px) rotate(0deg) scale(1, 1);
-      }
-      15% {
-        transform: translate(-14px, -10px) rotate(-18deg) scale(1.12, 0.88);
-      }
-      30% {
-        transform: translate(14px, -4px) rotate(18deg) scale(0.9, 1.12);
-      }
-      45% {
-        transform: translate(-10px, -16px) rotate(-12deg) scale(1.08, 0.92);
-      }
-      60% {
-        transform: translate(12px, 2px) rotate(15deg) scale(1.15, 0.85);
-      }
-      75% {
-        transform: translate(-6px, -12px) rotate(-14deg) scale(0.94, 1.08);
-      }
-      90% {
-        transform: translate(6px, -4px) rotate(8deg) scale(1.05, 0.95);
-      }
-      100% {
-        transform: translate(0px, 0px) rotate(0deg) scale(1, 1);
-      }
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      display: inline-block;
+      border-radius: 16px;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
     }
 
     .tap-pill {
       margin-top: 16px;
       background: var(--accent);
-      color: #fff;
+      color: #14181f;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 14px;
       padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(200, 50, 40, 0.45);
+      box-shadow: 0 8px 20px rgba(240, 168, 75, 0.28);
       animation: pulseHint 1.2s infinite;
     }
 
@@ -193,11 +169,12 @@
       font-size: 22px;
       font-weight: 700;
       margin-bottom: 6px;
+      color: var(--ink);
     }
 
     .gate-sub {
       font-size: 13px;
-      color: #cbd5d0;
+      color: var(--muted);
       font-family: 'Space Mono', monospace;
     }
 
@@ -208,11 +185,11 @@
       z-index: 2;
       width: 100%;
       max-width: 420px;
-      background: var(--card);
+      background: var(--surface);
       border-radius: 20px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--border);
       animation: revealTicket 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
@@ -232,10 +209,11 @@
     }
 
     .ticket-top {
-      background: var(--espresso);
-      color: #fff;
+      background: linear-gradient(180deg, #222a36 0%, var(--surface) 100%);
+      color: var(--ink);
       padding: 22px 24px 18px;
       position: relative;
+      border-bottom: 1px solid var(--border);
     }
 
     .top-bar {
@@ -243,35 +221,39 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
     .badge {
       display: inline-block;
       font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 1.5px;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      background: var(--accent);
-      color: #fff;
+      background: rgba(52, 199, 139, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 199, 139, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
     }
 
     .back-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f7f4eb;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
       font-family: 'Space Mono', monospace;
       font-size: 11px;
       padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .back-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: #2f3a4b;
+      border-color: var(--accent);
     }
 
     .ticket-top h1 {
@@ -279,11 +261,12 @@
       line-height: 1.1;
       letter-spacing: -0.5px;
       margin-bottom: 8px;
+      color: var(--ink);
     }
 
     .subtitle {
       font-size: 14px;
-      color: #e6ddd5;
+      color: var(--muted);
       line-height: 1.45;
     }
 
@@ -291,7 +274,7 @@
     .perforation {
       position: relative;
       height: 24px;
-      background: var(--card);
+      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -306,6 +289,7 @@
       background: var(--bg);
       border-radius: 50%;
       top: 0;
+      border: 1px solid var(--border);
     }
 
     .perforation::before { left: -12px; }
@@ -313,7 +297,7 @@
 
     .dashed-line {
       width: 85%;
-      border-top: 2px dashed #bdb8ab;
+      border-top: 2px dashed var(--border);
     }
 
     /* Ticket Body */
@@ -324,13 +308,14 @@
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .item {
-      background: rgba(0, 0, 0, 0.04);
-      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 11px 12px;
       border-radius: 12px;
     }
 
@@ -343,7 +328,7 @@
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #666;
+      color: var(--accent);
       margin-bottom: 4px;
     }
 
@@ -357,15 +342,16 @@
       font-family: 'Space Mono', monospace;
       font-size: 11px;
       line-height: 1.5;
-      color: #4a4a4a;
-      background: #ece7d8;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
       padding: 12px;
       border-radius: 10px;
       margin-bottom: 20px;
     }
 
     .fine-print strong {
-      color: var(--accent);
+      color: var(--emerald);
     }
 
     /* Buttons */
@@ -389,19 +375,20 @@
     }
 
     .btn-yes {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(200, 50, 40, 0.35);
+      background: var(--emerald);
+      color: #14181f;
+      box-shadow: 0 6px 18px rgba(52, 199, 139, 0.25);
     }
 
     .btn-yes:hover {
-      background: #a8241b;
+      background: #2ab57c;
       transform: translateY(-2px);
     }
 
     .btn-no {
-      background: #ded9cb;
-      color: #555;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border) !important;
       position: relative;
     }
 
@@ -410,8 +397,9 @@
       display: none;
       text-align: center;
       padding: 16px;
-      background: #d8f3dc;
-      color: var(--pine);
+      background: rgba(52, 199, 139, 0.14);
+      border: 1px solid rgba(52, 199, 139, 0.4);
+      color: var(--emerald);
       border-radius: 12px;
       font-weight: 600;
       animation: pop 0.3s ease;
@@ -422,14 +410,14 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Fake Barcode Footer */
+    /* Barcode Footer */
     .barcode {
       margin-top: 20px;
       text-align: center;
       font-family: 'Space Mono', monospace;
       font-size: 10px;
       letter-spacing: 2.5px;
-      color: #777;
+      color: var(--muted);
     }
 
     .bars {
@@ -438,22 +426,21 @@
       width: 75%;
       background: repeating-linear-gradient(
         90deg,
-        #161616 0px,
-        #161616 2px,
+        var(--accent) 0px,
+        var(--accent) 2px,
         transparent 2px,
         transparent 5px,
-        #161616 5px,
-        #161616 9px,
+        var(--ink) 5px,
+        var(--ink) 9px,
         transparent 9px,
         transparent 11px
       );
-      opacity: 0.85;
+      opacity: 0.75;
     }
   </style>
 </head>
 <body>
 
-  <!-- Optional: Ilagay ang direct .mp3 URL mo sa src kung gusto mo ng totoong kanta -->
   <audio id="customMusic" src="christmas-song.mp3" loop preload="auto"></audio>
 
   <!-- ENTRY / LOG IN SCREEN: DANCING SANTA -->
@@ -479,15 +466,15 @@
   <!-- MAIN INVITATION TICKET -->
   <main class="ticket" id="ticketCard">
     <div class="ticket-top">
-     <div class="top-bar">
-        <span class="badge">OFF-CLOCK CREW PASS • DEC 2026</span>
+      <div class="top-bar">
+        <span class="badge">OFF-CLOCK ZURISTA PASS • DEC 2026</span>
         <div style="display:flex;gap:6px;">
           <button class="back-btn" id="ticketSoundBtn" onclick="toggleLoginMusic(event)">🔇 Mute</button>
           <button class="back-btn" onclick="showSantaGate()">🎅 Dance</button>
         </div>
       </div>
       <h1>No Rush Hour. Just Good Vibes.</h1>
-      <p class="subtitle">Step away from the espresso machine, leave the closing checklists behind, and celebrate with the crew.</p>
+      <p class="subtitle">Step away from the espresso machine, leave the checklists behind, and celebrate with the team.</p>
     </div>
 
     <div class="perforation">
@@ -498,11 +485,11 @@
       <div class="grid">
         <div class="item">
           <div class="label">DATE</div>
-          <div class="value">Dec 19, 2026</div>
+          <div class="value">Dec 12, 2026</div>
         </div>
         <div class="item">
           <div class="label">CALL TIME</div>
-          <div class="value">After Closing / 8 PM</div>
+          <div class="value">After Closing / 7 PM</div>
         </div>
         <div class="item full">
           <div class="label">DROP-OFF SPOT</div>
@@ -510,11 +497,11 @@
         </div>
         <div class="item">
           <div class="label">DRESS CODE</div>
-          <div class="value">Off-Duty Festive</div>
+          <div class="value">No Apron, Just Vibes</div>
         </div>
         <div class="item">
-          <div class="label">KRIS KRINGLE</div>
-          <div class="value">₱300–₱500 (No Mugs!)</div>
+          <div class="label">RAFFLE / SURPRISES</div>
+          <div class="value">Raffle & Secret Perks</div>
         </div>
       </div>
 
@@ -529,7 +516,7 @@
 
       <div class="confirmed-box" id="confirmedBox">
         ✅ SHIFT EXCUSED — YOU’RE ON THE LIST!<br>
-        <span style="font-size: 13px; font-weight: 400;">Screenshot this ticket and drop it in the crew GC!</span>
+        <span style="font-size: 13px; font-weight: 400; color: var(--ink);">Screenshot this ticket and drop it in the Team South Central Announcement!</span>
       </div>
 
       <div class="barcode">
@@ -553,7 +540,7 @@
       document.body.appendChild(flake);
     }
 
-    // Login Page Music Loop (Jingle Bells pattern via Web Audio)
+    // Music state & Web Audio fallback
     let audioCtx = null;
     let musicInterval = null;
     let isMusicPlaying = false;
@@ -561,7 +548,6 @@
     let firstInteractionDone = false;
     let stepIndex = 0;
 
-    // Frequencies in Hz (0 = rest)
     const E5 = 659.25, G5 = 783.99, C6 = 1046.50, D6 = 1174.66;
     const jingleLoop = [
       E5, E5, E5, 0,
@@ -610,30 +596,48 @@
       return gate && !gate.classList.contains('hidden');
     }
 
+    function updateSoundButtons() {
+      const gateBtn = document.getElementById('soundBtn');
+      const ticketBtn = document.getElementById('ticketSoundBtn');
+      if (gateBtn) {
+        gateBtn.textContent = musicMutedByUser ? '🎵 Unmute Music' : '🔇 Mute Music';
+      }
+      if (ticketBtn) {
+        ticketBtn.textContent = musicMutedByUser ? '🎵 Unmute' : '🔇 Mute';
+      }
+    }
+
     function startLoginMusic() {
-      if (musicMutedByUser || !isOnLoginGate()) return;
+      if (musicMutedByUser) return;
 
       const customAudio = document.getElementById('customMusic');
       const statusEl = document.getElementById('musicStatus');
-      const btn = document.getElementById('soundBtn');
+      const rawAttr = customAudio ? (customAudio.getAttribute('src') || '').trim() : '';
 
-      if (customAudio && customAudio.src && customAudio.src.trim() !== '' && !customAudio.src.endsWith(window.location.pathname)) {
-        customAudio.play().catch(() => {});
-        isMusicPlaying = true;
-        btn.textContent = '🔇 Mute Music';
-        statusEl.textContent = '🎶 Christmas music playing...';
+      if (customAudio && rawAttr !== '') {
+        customAudio.play().then(() => {
+          isMusicPlaying = true;
+          updateSoundButtons();
+          if (statusEl) statusEl.textContent = '🎶 Christmas music playing...';
+        }).catch(() => {
+          startSynthFallback(statusEl);
+        });
         return;
       }
 
+      startSynthFallback(statusEl);
+    }
+
+    function startSynthFallback(statusEl) {
       getAudioContext();
       if (musicInterval) clearInterval(musicInterval);
 
       isMusicPlaying = true;
-      btn.textContent = '🔇 Mute Music';
-      statusEl.textContent = '🎶 Jingle beat playing while Santa dances...';
+      updateSoundButtons();
+      if (statusEl) statusEl.textContent = '🎶 Jingle beat playing while Santa dances...';
 
       musicInterval = setInterval(() => {
-        if (!isMusicPlaying || musicMutedByUser || !isOnLoginGate()) return;
+        if (!isMusicPlaying || musicMutedByUser) return;
         const note = jingleLoop[stepIndex % jingleLoop.length];
         playNote(note, 0.17, 'triangle', 0.1);
         stepIndex++;
@@ -643,7 +647,6 @@
     function stopLoginMusic(keepMuteFlag = false) {
       const customAudio = document.getElementById('customMusic');
       const statusEl = document.getElementById('musicStatus');
-      const btn = document.getElementById('soundBtn');
 
       isMusicPlaying = false;
       if (musicInterval) {
@@ -655,18 +658,17 @@
       }
       if (keepMuteFlag) {
         musicMutedByUser = true;
-        btn.textContent = '🎵 Unmute Music';
-        statusEl.textContent = 'Music muted';
+        if (statusEl) statusEl.textContent = 'Music muted';
       } else {
-        btn.textContent = '🎵 Play Music';
-        statusEl.textContent = 'Music paused';
+        if (statusEl) statusEl.textContent = 'Music paused';
       }
+      updateSoundButtons();
     }
 
     function toggleLoginMusic(e) {
-      e.stopPropagation();
+      if (e) e.stopPropagation();
       firstInteractionDone = true;
-      if (isMusicPlaying) {
+      if (!musicMutedByUser && isMusicPlaying) {
         stopLoginMusic(true);
       } else {
         musicMutedByUser = false;
@@ -674,7 +676,6 @@
       }
     }
 
-    // Auto-start music on the user's very first tap/click anywhere on the log-in screen
     function handleFirstGesture() {
       if (firstInteractionDone) return;
       firstInteractionDone = true;
@@ -705,101 +706,13 @@
       }
     }
 
-    function updateSoundButtons() {
-      const gateBtn = document.getElementById('soundBtn');
-      const ticketBtn = document.getElementById('ticketSoundBtn');
-      if (gateBtn) {
-        gateBtn.textContent = musicMutedByUser ? '🎵 Unmute Music' : '🔇 Mute Music';
-      }
-      if (ticketBtn) {
-        ticketBtn.textContent = musicMutedByUser ? '🎵 Unmute' : '🔇 Mute';
-      }
-    }
-
-    function stopLoginMusic(keepMuteFlag = false) {
-      const customAudio = document.getElementById('customMusic');
-      const statusEl = document.getElementById('musicStatus');
-
-      isMusicPlaying = false;
-      if (musicInterval) {
-        clearInterval(musicInterval);
-        musicInterval = null;
-      }
-      if (customAudio) {
-        customAudio.pause();
-      }
-      if (keepMuteFlag) {
-        musicMutedByUser = true;
-        if (statusEl) statusEl.textContent = 'Music muted';
-      } else {
-        if (statusEl) statusEl.textContent = 'Music paused';
-      }
-      updateSoundButtons();
-    }
-
-    function toggleLoginMusic(e) {
-      if (e) e.stopPropagation();
-      firstInteractionDone = true;
-      if (!musicMutedByUser && (isMusicPlaying || !document.getElementById('santaGate').classList.contains('hidden'))) {
-        stopLoginMusic(true);
-      } else {
-        musicMutedByUser = false;
-        const customAudio = document.getElementById('customMusic');
-        const rawAttr = customAudio ? (customAudio.getAttribute('src') || '').trim() : '';
-        if (customAudio && rawAttr !== '') {
-          customAudio.play().catch(() => {});
-          isMusicPlaying = true;
-          updateSoundButtons();
-        } else {
-          getAudioContext();
-          if (musicInterval) clearInterval(musicInterval);
-          isMusicPlaying = true;
-          musicInterval = setInterval(() => {
-            if (!isMusicPlaying || musicMutedByUser) return;
-            const note = jingleLoop[stepIndex % jingleLoop.length];
-            playNote(note, 0.17, 'triangle', 0.1);
-            stepIndex++;
-          }, 210);
-          updateSoundButtons();
-        }
-      }
-    }
-
-    function toggleLoginMusic(e) {
-      if (e) e.stopPropagation();
-      firstInteractionDone = true;
-      if (!musicMutedByUser && (isMusicPlaying || !document.getElementById('santaGate').classList.contains('hidden'))) {
-        stopLoginMusic(true);
-      } else {
-        musicMutedByUser = false;
-        const customAudio = document.getElementById('customMusic');
-        const rawAttr = customAudio ? (customAudio.getAttribute('src') || '').trim() : '';
-        if (customAudio && rawAttr !== '') {
-          customAudio.play().catch(() => {});
-          isMusicPlaying = true;
-          updateSoundButtons();
-        } else {
-          getAudioContext();
-          if (musicInterval) clearInterval(musicInterval);
-          isMusicPlaying = true;
-          musicInterval = setInterval(() => {
-            if (!isMusicPlaying || musicMutedByUser) return;
-            const note = jingleLoop[stepIndex % jingleLoop.length];
-            playNote(note, 0.17, 'triangle', 0.1);
-            stepIndex++;
-          }, 210);
-          updateSoundButtons();
-        }
-      }
-    }
-
     // Playful dodging decline button
     const funnyLabels = [
       "Nice try 😂",
       "Manager denied",
       "Wrong button",
       "Santa says no",
-      "Tap the red one →"
+      "Tap the green one →"
     ];
     let dodgeCount = 0;
 
