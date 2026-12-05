@@ -683,10 +683,9 @@
     document.addEventListener('pointerdown', handleFirstGesture, { once: true });
     document.addEventListener('keydown', handleFirstGesture, { once: true });
 
-    // Unlock invitation when Santa is tapped
+    // Unlock invitation when Santa is tapped (music keeps playing)
     function unlockInvite() {
       firstInteractionDone = true;
-      stopLoginMusic(false);
       if (!musicMutedByUser) {
         playNote(1046.50, 0.22, 'sine', 0.13);
       }
@@ -694,12 +693,63 @@
       document.getElementById('ticketCard').classList.add('visible');
     }
 
-    // Go back to log-in page and resume music
-    function showSantaGate() {
-      document.getElementById('ticketCard').classList.remove('visible');
-      document.getElementById('santaGate').classList.remove('hidden');
-      if (!musicMutedByUser) {
-        startLoginMusic();
+    function updateSoundButtons() {
+      const gateBtn = document.getElementById('soundBtn');
+      const ticketBtn = document.getElementById('ticketSoundBtn');
+      if (gateBtn) {
+        gateBtn.textContent = musicMutedByUser ? '🎵 Unmute Music' : '🔇 Mute Music';
+      }
+      if (ticketBtn) {
+        ticketBtn.textContent = musicMutedByUser ? '🎵 Unmute' : '🔇 Mute';
+      }
+    }
+
+    function stopLoginMusic(keepMuteFlag = false) {
+      const customAudio = document.getElementById('customMusic');
+      const statusEl = document.getElementById('musicStatus');
+
+      isMusicPlaying = false;
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      if (customAudio) {
+        customAudio.pause();
+      }
+      if (keepMuteFlag) {
+        musicMutedByUser = true;
+        if (statusEl) statusEl.textContent = 'Music muted';
+      } else {
+        if (statusEl) statusEl.textContent = 'Music paused';
+      }
+      updateSoundButtons();
+    }
+
+    function toggleLoginMusic(e) {
+      if (e) e.stopPropagation();
+      firstInteractionDone = true;
+      if (!musicMutedByUser && (isMusicPlaying || !document.getElementById('santaGate').classList.contains('hidden'))) {
+        stopLoginMusic(true);
+      } else {
+        musicMutedByUser = false;
+        const customAudio = document.getElementById('customMusic');
+        const rawAttr = customAudio ? (customAudio.getAttribute('src') || '').trim() : '';
+        if (customAudio && rawAttr !== '') {
+          customAudio.play().catch(() => {});
+          isMusicPlaying = true;
+          updateSoundButtons();
+        } else {
+          getAudioContext();
+          if (musicInterval) clearInterval(musicInterval);
+          isMusicPlaying = true;
+          musicInterval = setInterval(() => {
+            if (!isMusicPlaying || musicMutedByUser) return;
+            const note = jingleLoop[stepIndex % jingleLoop.length];
+            playNote(note, 0.17, 'triangle', 0.1);
+            stepIndex++;
+          }, 210);
+          updateSoundButtons();
+        }
       }
     }
 
