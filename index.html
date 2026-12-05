@@ -441,7 +441,7 @@
 </head>
 <body>
 
-  <audio id="customMusic" src="christmas-song.mp3" loop preload="auto"></audio>
+  <audio id="customMusic" src="christmas-song.mp3" loop preload="auto" playsinline></audio>
 
   <!-- ENTRY / LOG IN SCREEN: DANCING SANTA -->
   <section class="santa-gate" id="santaGate">
@@ -615,11 +615,14 @@
       const rawAttr = customAudio ? (customAudio.getAttribute('src') || '').trim() : '';
 
       if (customAudio && rawAttr !== '') {
+        customAudio.volume = 0.85;
+        customAudio.load();
         customAudio.play().then(() => {
           isMusicPlaying = true;
           updateSoundButtons();
           if (statusEl) statusEl.textContent = '🎶 Christmas music playing...';
-        }).catch(() => {
+        }).catch((err) => {
+          console.warn('MP3 play failed, using fallback:', err);
           startSynthFallback(statusEl);
         });
         return;
