@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAP SANTA TO UNLOCK 🎅🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1715;
+      --card: #f7f4eb;
+      --ink: #161616;
+      --accent: #c83228;
+      --espresso: #2c1d16;
+      --pine: #1b4332;
+      --gold: #e9c46a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #233831 0%, var(--bg) 75%);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Falling Snow */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.65);
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* STAGE 1: Dancing Santa Splash / Entry Screen */
+    .santa-gate {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(247, 244, 235, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 28px 24px 32px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .santa-gate.hidden {
+      display: none;
+    }
+
+    .gate-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .gate-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(233, 196, 106, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(233, 196, 106, 0.4);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .sound-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .music-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+
+    .santa-trigger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 16px;
+      padding: 14px 22px;
+      border-radius: 20px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .santa-trigger:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* NAKAKATAWANG DANCE MOVE: shimmy + squish bounce + chaotic head tilt */
+    .dancing-santa {
+      font-size: 88px;
+      line-height: 1;
+      display: inline-block;
+      transform-origin: 50% 85%;
+      animation: santaFunnyDance 0.72s infinite;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes santaFunnyDance {
+      0% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1, 1);
+      }
+      15% {
+        transform: translate(-14px, -10px) rotate(-18deg) scale(1.12, 0.88);
+      }
+      30% {
+        transform: translate(14px, -4px) rotate(18deg) scale(0.9, 1.12);
+      }
+      45% {
+        transform: translate(-10px, -16px) rotate(-12deg) scale(1.08, 0.92);
+      }
+      60% {
+        transform: translate(12px, 2px) rotate(15deg) scale(1.15, 0.85);
+      }
+      75% {
+        transform: translate(-6px, -12px) rotate(-14deg) scale(0.94, 1.08);
+      }
+      90% {
+        transform: translate(6px, -4px) rotate(8deg) scale(1.05, 0.95);
+      }
+      100% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1, 1);
+      }
+    }
+
+    .tap-pill {
+      margin-top: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(200, 50, 40, 0.45);
+      animation: pulseHint 1.2s infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .gate-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gate-sub {
+      font-size: 13px;
+      color: #cbd5d0;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* STAGE 2: Main Ticket / Receipt Card */
+    .ticket {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      animation: revealTicket 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .ticket.visible {
+      display: block;
+    }
+
+    @keyframes revealTicket {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .ticket-top {
+      background: var(--espresso);
+      color: #fff;
+      padding: 22px 24px 18px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f7f4eb;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .ticket-top h1 {
+      font-size: 27px;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #e6ddd5;
+      line-height: 1.45;
+    }
+
+    /* Perforated Divider */
+    .perforation {
+      position: relative;
+      height: 24px;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: var(--bg);
+      border-radius: 50%;
+      top: 0;
+    }
+
+    .perforation::before { left: -12px; }
+    .perforation::after { right: -12px; }
+
+    .dashed-line {
+      width: 85%;
+      border-top: 2px dashed #bdb8ab;
+    }
+
+    /* Ticket Body */
+    .ticket-body {
+      padding: 12px 24px 26px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .item {
+      background: rgba(0, 0, 0, 0.04);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .item.full {
+      grid-column: span 2;
+    }
+
+    .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fine-print {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #4a4a4a;
+      background: #ece7d8;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .fine-print strong {
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      gap: 10px;
+      position: relative;
+      min-height: 48px;
+    }
+
+    .actions button {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-yes {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(200, 50, 40, 0.35);
+    }
+
+    .btn-yes:hover {
+      background: #a8241b;
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: #ded9cb;
+      color: #555;
+      position: relative;
+    }
+
+    /* Confirmation State */
+    .confirmed-box {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      background: #d8f3dc;
+      color: var(--pine);
+      border-radius: 12px;
+      font-weight: 600;
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Fake Barcode Footer */
+    .barcode {
+      margin-top: 20px;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: #777;
+    }
+
+    .bars {
+      height: 28px;
+      margin: 0 auto 6px;
+      width: 75%;
+      background: repeating-linear-gradient(
+        90deg,
+        #161616 0px,
+        #161616 2px,
+        transparent 2px,
+        transparent 5px,
+        #161616 5px,
+        #161616 9px,
+        transparent 9px,
+        transparent 11px
+      );
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Optional: Ilagay ang direct .mp3 URL mo sa src kung gusto mo ng totoong kanta -->
+  <audio id="customMusic" src="christmas-song.mp3" loop preload="auto"></audio>
+
+  <!-- ENTRY / LOG IN SCREEN: DANCING SANTA -->
+  <section class="santa-gate" id="santaGate">
+    <div class="gate-top-row">
+      <span class="gate-tag">HOLIDAY ACCESS GATE • 2026</span>
+      <button class="sound-toggle" id="soundBtn" onclick="toggleLoginMusic(event)">🔇 Mute Music</button>
+    </div>
+
+    <p class="music-status" id="musicStatus">Tap or click anywhere to start the holiday beat</p>
+
+    <h2 class="gate-title">Santa is vibing right now.</h2>
+    <p class="gate-sub">Tap Santa to unlock your invite.</p>
+
+    <button class="santa-trigger" onclick="unlockInvite()" aria-label="Tap Santa to open invitation">
+      <span class="dancing-santa">🎅</span>
+      <span class="tap-pill">Tap Santa to Enter 🎄</span>
+    </button>
+
+    <p class="gate-sub">no password needed • just good vibes</p>
+  </section>
+
+  <!-- MAIN INVITATION TICKET -->
+  <main class="ticket" id="ticketCard">
+    <div class="ticket-top">
+      <div class="top-bar">
+        <span class="badge">OFF-CLOCK CREW PASS • DEC 2026</span>
+        <button class="back-btn" onclick="showSantaGate()">🎅 Dance</button>
+      </div>
+      <h1>No Rush Hour. Just Good Vibes.</h1>
+      <p class="subtitle">Step away from the espresso machine, leave the closing checklists behind, and celebrate with the crew.</p>
+    </div>
+
+    <div class="perforation">
+      <div class="dashed-line"></div>
+    </div>
+
+    <div class="ticket-body">
+      <div class="grid">
+        <div class="item">
+          <div class="label">DATE</div>
+          <div class="value">Dec 19, 2026</div>
+        </div>
+        <div class="item">
+          <div class="label">CALL TIME</div>
+          <div class="value">After Closing / 8 PM</div>
+        </div>
+        <div class="item full">
+          <div class="label">DROP-OFF SPOT</div>
+          <div class="value">📍 [Insert Cafe / Hangout Spot]</div>
+        </div>
+        <div class="item">
+          <div class="label">DRESS CODE</div>
+          <div class="value">Off-Duty Festive</div>
+        </div>
+        <div class="item">
+          <div class="label">KRIS KRINGLE</div>
+          <div class="value">₱300–₱500 (No Mugs!)</div>
+        </div>
+      </div>
+
+      <div class="fine-print">
+        <strong>CREW POLICY:</strong> Clocking in is strictly optional. Zero talk of rush orders, spilled milk, or stock counts allowed unless it’s a funny story.
+      </div>
+
+      <div class="actions" id="actionArea">
+        <button class="btn-yes" onclick="acceptInvite()">Count Me In ☕🎄</button>
+        <button class="btn-no" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">Double Shift</button>
+      </div>
+
+      <div class="confirmed-box" id="confirmedBox">
+        ✅ SHIFT EXCUSED — YOU’RE ON THE LIST!<br>
+        <span style="font-size: 13px; font-weight: 400;">Screenshot this ticket and drop it in the crew GC!</span>
+      </div>
+
+      <div class="barcode">
+        <div class="bars"></div>
+        NO-OATS-SPILLED-2026
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Generate falling snowflakes
+    const snowChars = ['❄', '❅', '•'];
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      flake.style.animationDuration = (Math.random() * 6 + 5) + 's';
+      flake.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(flake);
+    }
+
+    // Login Page Music Loop (Jingle Bells pattern via Web Audio)
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+    let musicMutedByUser = false;
+    let firstInteractionDone = false;
+    let stepIndex = 0;
+
+    // Frequencies in Hz (0 = rest)
+    const E5 = 659.25, G5 = 783.99, C6 = 1046.50, D6 = 1174.66;
+    const jingleLoop = [
+      E5, E5, E5, 0,
+      E5, E5, E5, 0,
+      E5, G5, C6, D6,
+      E5, 0, 0, 0
+    ];
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, duration = 0.16, type = 'triangle', vol = 0.11) {
+      const ctx = getAudioContext();
+      if (!ctx || !freq || musicMutedByUser) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function isOnLoginGate() {
+      const gate = document.getElementById('santaGate');
+      return gate && !gate.classList.contains('hidden');
+    }
+
+    function startLoginMusic() {
+      if (musicMutedByUser || !isOnLoginGate()) return;
+
+      const customAudio = document.getElementById('customMusic');
+      const statusEl = document.getElementById('musicStatus');
+      const btn = document.getElementById('soundBtn');
+
+      if (customAudio && customAudio.src && customAudio.src.trim() !== '' && !customAudio.src.endsWith(window.location.pathname)) {
+        customAudio.play().catch(() => {});
+        isMusicPlaying = true;
+        btn.textContent = '🔇 Mute Music';
+        statusEl.textContent = '🎶 Christmas music playing...';
+        return;
+      }
+
+      getAudioContext();
+      if (musicInterval) clearInterval(musicInterval);
+
+      isMusicPlaying = true;
+      btn.textContent = '🔇 Mute Music';
+      statusEl.textContent = '🎶 Jingle beat playing while Santa dances...';
+
+      musicInterval = setInterval(() => {
+        if (!isMusicPlaying || musicMutedByUser || !isOnLoginGate()) return;
+        const note = jingleLoop[stepIndex % jingleLoop.length];
+        playNote(note, 0.17, 'triangle', 0.1);
+        stepIndex++;
+      }, 210);
+    }
+
+    function stopLoginMusic(keepMuteFlag = false) {
+      const customAudio = document.getElementById('customMusic');
+      const statusEl = document.getElementById('musicStatus');
+      const btn = document.getElementById('soundBtn');
+
+      isMusicPlaying = false;
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      if (customAudio) {
+        customAudio.pause();
+      }
+      if (keepMuteFlag) {
+        musicMutedByUser = true;
+        btn.textContent = '🎵 Unmute Music';
+        statusEl.textContent = 'Music muted';
+      } else {
+        btn.textContent = '🎵 Play Music';
+        statusEl.textContent = 'Music paused';
+      }
+    }
+
+    function toggleLoginMusic(e) {
+      e.stopPropagation();
+      firstInteractionDone = true;
+      if (isMusicPlaying) {
+        stopLoginMusic(true);
+      } else {
+        musicMutedByUser = false;
+        startLoginMusic();
+      }
+    }
+
+    // Auto-start music on the user's very first tap/click anywhere on the log-in screen
+    function handleFirstGesture() {
+      if (firstInteractionDone) return;
+      firstInteractionDone = true;
+      if (!musicMutedByUser && isOnLoginGate()) {
+        startLoginMusic();
+      }
+    }
+
+    document.addEventListener('pointerdown', handleFirstGesture, { once: true });
+    document.addEventListener('keydown', handleFirstGesture, { once: true });
+
+    // Unlock invitation when Santa is tapped
+    function unlockInvite() {
+      firstInteractionDone = true;
+      stopLoginMusic(false);
+      if (!musicMutedByUser) {
+        playNote(1046.50, 0.22, 'sine', 0.13);
+      }
+      document.getElementById('santaGate').classList.add('hidden');
+      document.getElementById('ticketCard').classList.add('visible');
+    }
+
+    // Go back to log-in page and resume music
+    function showSantaGate() {
+      document.getElementById('ticketCard').classList.remove('visible');
+      document.getElementById('santaGate').classList.remove('hidden');
+      if (!musicMutedByUser) {
+        startLoginMusic();
+      }
+    }
+
+    // Playful dodging decline button
+    const funnyLabels = [
+      "Nice try 😂",
+      "Manager denied",
+      "Wrong button",
+      "Santa says no",
+      "Tap the red one →"
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton() {
+      if (!musicMutedByUser) playNote(520, 0.09, 'sine', 0.09);
+      const btn = document.getElementById('noBtn');
+      const x = (Math.random() - 0.5) * 140;
+      const y = (Math.random() - 0.5) * 90;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      btn.textContent = funnyLabels[dodgeCount % funnyLabels.length];
+      dodgeCount++;
+    }
+
+    // Confirm RSVP
+    function acceptInvite() {
+      if (!musicMutedByUser) {
+        playNote(783.99, 0.14, 'triangle', 0.12);
+        setTimeout(() => playNote(1046.50, 0.24, 'triangle', 0.14), 130);
+      }
+      document.getElementById('actionArea').style.display = 'none';
+      document.getElementById('confirmedBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
