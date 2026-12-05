@@ -696,6 +696,15 @@
       document.getElementById('ticketCard').classList.add('visible');
     }
 
+    // Go back to log-in page while keeping music playing
+    function showSantaGate() {
+      document.getElementById('ticketCard').classList.remove('visible');
+      document.getElementById('santaGate').classList.remove('hidden');
+      if (!musicMutedByUser && !isMusicPlaying) {
+        startLoginMusic();
+      }
+    }
+
     function updateSoundButtons() {
       const gateBtn = document.getElementById('soundBtn');
       const ticketBtn = document.getElementById('ticketSoundBtn');
@@ -726,6 +735,34 @@
         if (statusEl) statusEl.textContent = 'Music paused';
       }
       updateSoundButtons();
+    }
+
+    function toggleLoginMusic(e) {
+      if (e) e.stopPropagation();
+      firstInteractionDone = true;
+      if (!musicMutedByUser && (isMusicPlaying || !document.getElementById('santaGate').classList.contains('hidden'))) {
+        stopLoginMusic(true);
+      } else {
+        musicMutedByUser = false;
+        const customAudio = document.getElementById('customMusic');
+        const rawAttr = customAudio ? (customAudio.getAttribute('src') || '').trim() : '';
+        if (customAudio && rawAttr !== '') {
+          customAudio.play().catch(() => {});
+          isMusicPlaying = true;
+          updateSoundButtons();
+        } else {
+          getAudioContext();
+          if (musicInterval) clearInterval(musicInterval);
+          isMusicPlaying = true;
+          musicInterval = setInterval(() => {
+            if (!isMusicPlaying || musicMutedByUser) return;
+            const note = jingleLoop[stepIndex % jingleLoop.length];
+            playNote(note, 0.17, 'triangle', 0.1);
+            stepIndex++;
+          }, 210);
+          updateSoundButtons();
+        }
+      }
     }
 
     function toggleLoginMusic(e) {
