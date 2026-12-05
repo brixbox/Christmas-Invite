@@ -479,9 +479,12 @@
   <!-- MAIN INVITATION TICKET -->
   <main class="ticket" id="ticketCard">
     <div class="ticket-top">
-      <div class="top-bar">
+     <div class="top-bar">
         <span class="badge">OFF-CLOCK CREW PASS • DEC 2026</span>
-        <button class="back-btn" onclick="showSantaGate()">🎅 Dance</button>
+        <div style="display:flex;gap:6px;">
+          <button class="back-btn" id="ticketSoundBtn" onclick="toggleLoginMusic(event)">🔇 Mute</button>
+          <button class="back-btn" onclick="showSantaGate()">🎅 Dance</button>
+        </div>
       </div>
       <h1>No Rush Hour. Just Good Vibes.</h1>
       <p class="subtitle">Step away from the espresso machine, leave the closing checklists behind, and celebrate with the crew.</p>
