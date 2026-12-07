@@ -854,14 +854,16 @@
     }
 
     // Confirm RSVP
-    function acceptInvite() {
-      if (!musicMutedByUser) {
-        playNote(783.99, 0.14, 'triangle', 0.12);
-        setTimeout(() => playNote(1046.50, 0.24, 'triangle', 0.14), 130);
-      }
-      document.getElementById('actionArea').style.display = 'none';
-      document.getElementById('confirmedBox').style.display = 'block';
-    }
+function acceptInvite() {
+  if (!musicMutedByUser) {
+    playNote(783.99, 0.14, 'triangle', 0.12);
+    setTimeout(() => playNote(1046.50, 0.24, 'triangle', 0.14), 130);
+  }
+  document.getElementById('actionArea').style.display = 'none';
+  document.getElementById('confirmedBox').style.display = 'block';
+  triggerRsvpConfetti();
+}
+
 const targetPartyTime = new Date('2026-12-12T19:00:00+08:00').getTime();
 
 function updateCountdown() {
@@ -886,7 +888,8 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-    function triggerRsvpConfetti() {
+
+function triggerRsvpConfetti() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;
   }
