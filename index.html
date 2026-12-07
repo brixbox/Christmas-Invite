@@ -455,6 +455,55 @@
   font-weight: 700;
   letter-spacing: 0.3px;
 }
+.countdown-box {
+  margin: 14px 24px 0;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.countdown-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cd-unit {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.cd-num {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.cd-lbl {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-top: 2px;
+}
   </style>
 </head>
 <body>
@@ -499,6 +548,28 @@
       <div class="dashed-line"></div>
     </div>
 
+<div class="countdown-box" aria-label="Countdown to December 12, 2026, 7:00 PM">
+  <div class="countdown-kicker">⏳ COUNTDOWN TO PARTY</div>
+  <div class="countdown-grid">
+    <div class="cd-unit">
+      <span class="cd-num" id="cdDays">--</span>
+      <span class="cd-lbl">DAYS</span>
+    </div>
+    <div class="cd-unit">
+      <span class="cd-num" id="cdHours">--</span>
+      <span class="cd-lbl">HRS</span>
+    </div>
+    <div class="cd-unit">
+      <span class="cd-num" id="cdMins">--</span>
+      <span class="cd-lbl">MINS</span>
+    </div>
+    <div class="cd-unit">
+      <span class="cd-num" id="cdSecs">--</span>
+      <span class="cd-lbl">SECS</span>
+    </div>
+  </div>
+</div>
+
     <div class="ticket-body">
       <div class="grid">
         <div class="item">
@@ -524,9 +595,8 @@
       </div>
 
       <div class="fine-print zurista-notice">
-        <span class="notice-title">OFFICIAL ZURISTA NOTICE:</span> Clocking in is strictly optional. Zero talk of rush orders, spilled milk, or stock counts allowed unless it’s a funny story. 😉
-      </div>
-
+  <span class="notice-title">OFFICIAL ZURISTA NOTICE:</span> Clocking in is strictly optional. Zero talk of rush orders, spilled milk, or stock counts allowed unless it’s a funny story. 😉
+</div>
       <div class="actions" id="actionArea">
         <button class="btn-yes" onclick="acceptInvite()">Count Me In ☕🎄</button>
         <button class="btn-no" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">Can't Go 😢</button>
@@ -756,6 +826,30 @@
       document.getElementById('actionArea').style.display = 'none';
       document.getElementById('confirmedBox').style.display = 'block';
     }
+const targetPartyTime = new Date('2026-12-12T19:00:00+08:00').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const diff = Math.max(0, targetPartyTime - now);
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  const dEl = document.getElementById('cdDays');
+  const hEl = document.getElementById('cdHours');
+  const mEl = document.getElementById('cdMins');
+  const sEl = document.getElementById('cdSecs');
+
+  if (dEl) dEl.textContent = String(days).padStart(2, '0');
+  if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+  if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+  if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
