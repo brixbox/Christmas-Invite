@@ -437,6 +437,23 @@
       );
       opacity: 0.75;
     }
+    .fine-print.zurista-notice {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.fine-print.zurista-notice .notice-title {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
   </style>
 </head>
 <body>
@@ -505,8 +522,8 @@
         </div>
       </div>
 
-      <div class="fine-print">
-        <strong>ZURISTA POLICY:</strong> Clocking in is strictly optional. Zero talk of rush orders, spilled milk, or stock counts allowed unless it’s a funny story.
+      <div class="fine-print zurista-notice">
+        <span class="notice-title">OFFICIAL ZURISTA NOTICE:</span> Clocking in is strictly optional. Zero talk of rush orders, spilled milk, or stock counts allowed unless it’s a funny story. 😉
       </div>
 
       <div class="actions" id="actionArea">
