@@ -508,9 +508,36 @@
   margin-top: 3px;
   font-family: 'Space Mono', monospace;
   font-size: 8.5px;
+  font-style: italic;
   line-height: 1.35;
   color: var(--muted);
   letter-spacing: 0.3px;
+}
+    .rsvp-confetti {
+  position: fixed;
+  top: -16px;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  animation: rsvpConfettiFall 2.4s ease-in forwards;
+}
+
+@keyframes rsvpConfettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(640deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-confetti {
+    animation: none;
+    display: none;
+  }
 }
   </style>
 </head>
@@ -590,12 +617,12 @@
         </div>
         <div class="item full">
           <div class="label">DROP-OFF SPOT</div>
-          <div class="value">📍ZUS Coffee - Victoria De Manila</div>
+          <div class="value">📍 ZUS Coffee - Victoria De Manila</div>
         </div>
         <div class="item">
           <div class="label">DRESS CODE</div>
           <div class="value">No Apron, Just Vibes</div>
-          <div class="dress-sub">(BGC HIGHT STREET FASHION)</div>
+          <div class="dress-sub">(BGC HIGH STREET FASHION)</div>
         </div>
         <div class="item">
           <div class="label">RAFFLE / SURPRISES</div>
@@ -859,6 +886,35 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+    function triggerRsvpConfetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const glyphs = ['✦', '❄', '🎄', '✧', '•'];
+  const colors = ['#f0a84b', '#34c78b', '#e6edf7', '#ff6b6b'];
+  const count = 28;
+
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'rsvp-confetti';
+    piece.textContent = glyphs[i % glyphs.length];
+    piece.style.left = (Math.random() * 100) + 'vw';
+    piece.style.fontSize = (10 + Math.random() * 11) + 'px';
+    piece.style.color = colors[i % colors.length];
+    piece.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+    piece.style.animationDelay = (Math.random() * 0.35).toFixed(2) + 's';
+    piece.style.animationDuration = (2.0 + Math.random() * 1.0).toFixed(2) + 's';
+
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3400);
+  }
+}
+
+const countMeInBtn = document.getElementById('countMeInBtn') || document.querySelector('[data-rsvp="yes"]');
+if (countMeInBtn) {
+  countMeInBtn.addEventListener('click', triggerRsvpConfetti);
+}
   </script>
 </body>
 </html>
