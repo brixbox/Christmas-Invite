@@ -573,6 +573,38 @@
     transform: translateY(0);
   }
 }
+.btn-no.funny-red-border {
+  border: 1.5px solid #f26b6b !important;
+  color: #fca5a5 !important;
+  box-shadow: 0 0 0 2px rgba(242, 107, 107, 0.25);
+}
+
+.dodge-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  z-index: 10000;
+  max-width: min(90vw, 380px);
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #23191c;
+  border: 1px solid #b9473f;
+  border-left: 4px solid #f26b6b;
+  color: #fecaca;
+  font-family: 'Space Mono', monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dodge-popup.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
   </style>
 </head>
 <body>
@@ -651,7 +683,7 @@
         </div>
         <div class="item full">
           <div class="label">DROP-OFF SPOT</div>
-          <div class="value">📍 ZUS Coffee - Victoria De Manila</div>
+          <div class="value">📍 ZUS Coffee - Savanna Commercial Center</div>
         </div>
         <div class="item">
           <div class="label">DRESS CODE</div>
@@ -670,7 +702,7 @@
       <div class="actions" id="actionArea">
         <button class="btn-yes" onclick="acceptInvite()">Count Me In ☕🎄</button>
         <button class="btn-no" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">Can't Go 😢</button>
-		<div class="dodge-error" id="dodgeError" role="status" aria-live="polite"></div>
+		<div class="dodge-error-box" id="dodgeErrorBox" role="status" aria-live="polite"></div>
       </div>
 
       <div class="confirmed-box" id="confirmedBox">
@@ -682,6 +714,7 @@
         <div class="bars"></div>
         NO-OATS-SPILLED-2026
       </div>
+	<div class="dodge-popup" id="dodgePopup" role="alert" aria-live="assertive"></div>
     </div>
   </main>
 
@@ -877,33 +910,38 @@
   "Tap the green one →"
 ];
 
-const dodgeErrorMessages = [
-  "Error: You can't skip the year-end party. Hit 'Count Me In ☕🎄' instead.",
+const popupErrors = [
+  "Error: Hindi pwede umabsent sa Year-End Party! Pindutin ang 'Count Me In ☕🎄'.",
   "Error: Decline button is currently out of stock.",
-  "Error: Shift excuse not found. Attendance required for good vibes.",
-  "Error: Nice try! The party pass only accepts 'Count Me In'."
+  "Error: Shift excuse rejected by Sir Ian.",
+  "Error: Nice try! Attendance is mandatory for good vibes."
 ];
 
 let dodgeIndex = 0;
+let popupTimeout = null;
 
 function dodgeButton() {
   if (!musicMutedByUser) playNote(520, 0.09, 'sine', 0.09);
 
   const btn = document.getElementById('noBtn');
-  const errorBox = document.getElementById('dodgeErrorBox');
+  const popup = document.getElementById('dodgePopup');
 
   if (btn) {
-    const x = (Math.random() - 0.5) * 140;
-    const y = (Math.random() - 0.5) * 90;
+    // Limitadong galaw para hindi lumampas sa card at hindi matabunan ang green button
+    const x = Math.round((Math.random() - 0.3) * 55);
+    const y = Math.round((Math.random() - 0.5) * 24);
     btn.style.transform = `translate(${x}px, ${y}px)`;
     btn.textContent = funnyLabels[dodgeIndex % funnyLabels.length];
+    btn.classList.add('funny-red-border');
   }
 
-  if (errorBox) {
-    errorBox.textContent = dodgeErrorMessages[dodgeIndex % dodgeErrorMessages.length];
-    errorBox.classList.remove('show');
-    void errorBox.offsetWidth;
-    errorBox.classList.add('show');
+  if (popup) {
+    popup.textContent = popupErrors[dodgeIndex % popupErrors.length];
+    popup.classList.add('show');
+    clearTimeout(popupTimeout);
+    popupTimeout = setTimeout(() => {
+      popup.classList.remove('show');
+    }, 2200);
   }
 
   dodgeIndex++;
