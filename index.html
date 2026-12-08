@@ -670,7 +670,7 @@
       <div class="actions" id="actionArea">
         <button class="btn-yes" onclick="acceptInvite()">Count Me In ☕🎄</button>
         <button class="btn-no" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">Can't Go 😢</button>
-	<div class="dodge-error" id="dodgeError" role="status" aria-live="polite"></div>
+		<div class="dodge-error" id="dodgeError" role="status" aria-live="polite"></div>
       </div>
 
       <div class="confirmed-box" id="confirmedBox">
@@ -869,7 +869,7 @@
     }
 
     // Playful dodging decline button
-    const funnyLabels = [
+   const funnyLabels = [
   "Nice try 😂",
   "Manager denied",
   "Wrong button",
@@ -884,7 +884,7 @@ const dodgeErrorMessages = [
   "Error: Nice try! The party pass only accepts 'Count Me In'."
 ];
 
-let dodgeErrorIndex = 0;
+let dodgeIndex = 0;
 
 function dodgeButton() {
   if (!musicMutedByUser) playNote(520, 0.09, 'sine', 0.09);
@@ -896,17 +896,17 @@ function dodgeButton() {
     const x = (Math.random() - 0.5) * 140;
     const y = (Math.random() - 0.5) * 90;
     btn.style.transform = `translate(${x}px, ${y}px)`;
-    btn.textContent = funnyLabels[dodgeCount % funnyLabels.length];
-    dodgeCount++;
+    btn.textContent = funnyLabels[dodgeIndex % funnyLabels.length];
   }
 
   if (errorBox) {
-    errorBox.textContent = dodgeErrorMessages[dodgeErrorIndex % dodgeErrorMessages.length];
+    errorBox.textContent = dodgeErrorMessages[dodgeIndex % dodgeErrorMessages.length];
     errorBox.classList.remove('show');
     void errorBox.offsetWidth;
     errorBox.classList.add('show');
-    dodgeErrorIndex++;
   }
+
+  dodgeIndex++;
 }
 
     // Confirm RSVP
